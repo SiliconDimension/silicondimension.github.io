@@ -1,17 +1,10 @@
-// A short call and a lower, related reply. Each syllable sweeps between
-// two vowel resonances while its fundamental follows the phrase contour.
+// Each syllable sweeps between two vowel resonances.
 const vowels = [
   [320, 1930],
   [470, 920],
   [690, 1260],
   [370, 710],
   [520, 1570],
-];
-const motifs = [
-  [0, 3, 7, 5],
-  [7, 5, 2, 0],
-  [0, 7, 10, 7, 3],
-  [5, 3, 0],
 ];
 const pick = (xs) => xs[Math.floor(Math.random() * xs.length)];
 function syllable(ctx, bus, start, duration, pitch, turn, vowel, pan) {
@@ -50,30 +43,82 @@ function syllable(ctx, bus, start, duration, pitch, turn, vowel, pan) {
     osc.stop(end + 0.01);
   }
 }
+const between = (min, max) => min + Math.random() * (max - min);
+const count = (min, max) => Math.floor(between(min, max + 1));
+
+// Give a long statement room to breathe, then favour a short acknowledgement.
+function phraseLength(previous) {
+  if (previous >= 8 && Math.random() < 0.5) return count(1, 3);
+  if (previous > 0 && previous <= 2 && Math.random() < 0.5) return count(6, 12);
+  const roll = Math.random();
+  if (roll < 0.18) return count(1, 2);
+  if (roll < 0.56) return count(3, 6);
+  if (roll < 0.88) return count(7, 11);
+  return count(12, 17);
+}
+
+const lastOpening = new WeakMap();
 export function exchange(ctx, bus, start) {
-  const motif = pick(motifs),
-    base = 185 + Math.random() * 82;
-  const sounds = motif.map(() => pick(vowels));
-  let time = start;
-  for (const reply of [false, true]) {
-    const notes = reply ? [...motif.slice(0, 2), pick([2, 5, 7]), 0] : motif;
-    notes.forEach((note, i) => {
-      const last = i === notes.length - 1;
-      const duration = (last ? 0.29 : 0.115) + Math.random() * 0.088;
-      const hz = base * (reply ? 0.78 : 1) * 2 ** (note / 12);
+  const base = between(185, 267);
+  const lowFirst = Math.random() < 0.35;
+  const turns = pick([1, 2, 2, 2, 3]);
+  let time = start,
+    previous = [];
+  for (let turn = 0; turn < turns; turn++) {
+    const low = turn % 2 === 0 ? lowFirst : !lowFirst;
+    let length = phraseLength(previous.length);
+    if (!turn) {
+      if (length === lastOpening.get(ctx))
+        length = length < 6 ? count(7, 11) : count(2, 5);
+      lastOpening.set(ctx, length);
+    }
+    const echo = Math.min(count(1, 3), previous.length, length);
+    const pace = between(0.84, 1.16);
+    const rising = Math.random() < (turn === 0 ? 0.68 : 0.24);
+    const line = [];
+    let pitch = pick([0, 3, 5, 7]),
+      groupEnd = Math.random() < 0.24 ? length : count(3, 9);
+    if (turn) time += length <= 2 ? between(0.14, 0.4) : between(0.26, 0.9);
+    for (let i = 0; i < length; i++) {
+      const last = i === length - 1;
+      const breath = i + 1 === groupEnd && length - i > 2;
+      // Echo a few accents from the other speaker, then wander within one octave.
+      const note = i < echo ? previous[i] : { pitch, vowel: pick(vowels) };
+      line.push(note);
+      pitch = Math.max(
+        -2,
+        Math.min(10, note.pitch + pick([-4, -2, -1, 0, 2, 3, 5])),
+      );
+      const duration =
+        pace *
+        (last
+          ? between(0.21, 0.38)
+          : breath
+            ? between(0.15, 0.23)
+            : between(0.105, 0.19));
+      const hz = base * (low ? 0.78 : 1) * 2 ** (note.pitch / 12);
+      const glide = last
+        ? rising
+          ? between(1.12, 1.31)
+          : between(0.73, 0.92)
+        : between(0.91, 1.17);
       syllable(
         ctx,
         bus,
         time,
         duration,
         hz,
-        last ? (reply ? 0.78 : 1.26) : pick([0.93, 1.12, 1.22]),
-        sounds[i % sounds.length],
-        reply ? 0.28 : -0.28,
+        glide,
+        note.vowel,
+        low ? 0.28 : -0.28,
       );
-      time += duration + 0.016 + Math.random() * 0.066;
-    });
-    time += 0.32 + Math.random() * 0.46;
+      time += duration;
+      if (breath) {
+        time += between(0.1, 0.24);
+        groupEnd += count(3, 7);
+      } else if (!last) time += between(0.008, 0.06);
+    }
+    previous = line;
   }
   return time;
 }
@@ -103,7 +148,7 @@ export function installVoice(btn) {
         const end = exchange(audio, audio.out, audio.currentTime + 0.035);
         timer = setTimeout(
           call,
-          (end - audio.currentTime + 1 + Math.random() * 3) * 1000,
+          (end - audio.currentTime + between(1.2, 3.8)) * 1000,
         );
       }
       call();
