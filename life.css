@@ -1,0 +1,146 @@
+.life-lab {
+  color: #eef6ff;
+  font:
+    14px/1.55 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.life-lab * {
+  box-sizing: border-box;
+}
+.life-lab .life-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.life-lab .life-orb {
+  text-align: center;
+  color: #95efff;
+  font: 13px monospace;
+  letter-spacing: 1px;
+}
+.life-orb canvas {
+  display: block;
+  margin: auto;
+  width: min(100%, 275px);
+  height: auto;
+  background: radial-gradient(circle, #0f3252, transparent 68%);
+}
+.life-lab label,
+.life-lab .life-mode,
+.life-lab .life-status {
+  display: block;
+  color: #a6b8d2;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.life-lab output {
+  float: right;
+  color: var(--signal);
+}
+.life-lab :is(input, button, select) {
+  display: block;
+  border: 1px solid #80b8fa4d;
+  border-radius: 9px;
+  font: inherit;
+  color: inherit;
+  background: #081327;
+  min-width: 0;
+  padding: 9px 12px;
+  margin: 3px 0;
+  max-width: 100%;
+}
+.life-lab input[type="range"] {
+  accent-color: var(--signal);
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+  height: 19px;
+}
+.life-lab :is(input, select) {
+  width: 100%;
+}
+.life-lab button {
+  background: #102444;
+  cursor: pointer;
+  color: #adf2ff;
+}
+.life-lab button:hover {
+  border-color: #61dcff;
+}
+.life-lab .life-primary {
+  width: 100%;
+  background: #80e7f9;
+  color: #051325;
+  font-weight: 600;
+}
+.life-lab section {
+  padding: 16px 0;
+  border-top: 1px solid #84b5fc44;
+}
+.life-lab [hidden] {
+  display: none !important;
+}
+.life-lab :is(h3, h4) {
+  font-size: 17px;
+  margin: 12px 0;
+}
+.life-lab .life-first {
+  font-size: 16px;
+  color: #ccd7ff;
+  margin: 10px 0;
+}
+.life-actions,
+.life-saved,
+.life-contact,
+.life-lab form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.life-lab :is(.life-actions, .life-saved) {
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin: 14px 0 24px;
+}
+.life-lab .life-contact button {
+  flex: none;
+}
+.life-chat {
+  max-height: 210px;
+  overflow: auto;
+}
+.life-chat p {
+  font: 14px/1.6 system-ui;
+  color: #d4e2ff;
+  margin: 8px 0;
+}
+.life-chat b {
+  color: #7cebf2;
+}
+@media (max-width: 560px) {
+  .life-lab .life-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .life-orb canvas {
+    width: 156px;
+  }
+  .life-lab .life-contact {
+    display: block;
+  }
+}
+.life-chat[aria-busy="true"]::after {
+  display: block;
+  content: "Receiving signal…";
+  color: var(--cyan);
+  font: 13px var(--mono);
+  padding: 10px 0;
+}
+.life-lab button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}

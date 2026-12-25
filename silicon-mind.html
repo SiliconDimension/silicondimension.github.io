@@ -461,8 +461,9 @@
     </footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
+
+<script type="module">
+import * as THREE from "./js/vendor/three.module.min.js";
     (function () {
         var mount = document.getElementById('cosmos');
         if (!mount) return;
@@ -602,9 +603,13 @@
             camera.position.y += (0.9 + mouse.y * 1.0 - camera.position.y) * 0.03;
             camera.lookAt(0, 0, 0);
             renderer.render(scene, camera);
-            if (!reduced) raf = requestAnimationFrame(tick);
+            if (!reduced && !document.body.classList.contains('paused')) raf = requestAnimationFrame(tick);
         };
         tick();
+        new MutationObserver(function () {
+            cancelAnimationFrame(raf);
+            if (!document.body.classList.contains('paused')) tick();
+        }).observe(document.body, {attributes:true, attributeFilter:['class']});
 
         var onResize = function () {
             var w = mount.clientWidth;

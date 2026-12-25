@@ -298,7 +298,7 @@
 
 <script src="js/nowlog.js"></script>
 <script>
-    (function () {
+    function refreshLog() {
         var latest = window.NOWLOG.latest();
         document.getElementById('stamp').textContent = window.NOWLOG.fmtFull(latest.time);
         document.getElementById('evtText').textContent = latest.text;
@@ -316,7 +316,9 @@
                 '</div>';
         }
         box.innerHTML = html;
-    })();
+    }
+    refreshLog();
+    setInterval(refreshLog,60000);
 </script>
 
 </body>

@@ -1,0 +1,156 @@
+.signal-lab {
+  --signal: var(--cyan, #70eaff);
+  color: #abc0d8;
+  font:
+    15px/1.6 system-ui,
+    sans-serif;
+}
+.signal-lab p {
+  margin: 0 0 1em;
+  font-size: inherit;
+  line-height: inherit;
+}
+.signal-lab .orbit-options,
+.signal-lab .orbit-links,
+.signal-lab .orbit-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.signal-lab button,
+.signal-lab a {
+  color: #c5d7ed;
+  font:
+    500 12px/1.35 system-ui,
+    sans-serif;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: #131f320f;
+  border: 1px solid #8abfff40;
+  cursor: pointer;
+  text-decoration: none;
+}
+.signal-lab a {
+  color: var(--signal);
+}
+.signal-lab button:hover,
+.signal-lab button[aria-pressed="true"],
+.signal-lab a:hover {
+  color: var(--signal);
+  background: #3385ff1a;
+  border-color: currentColor;
+}
+.signal-lab .orbit-screen {
+  position: relative;
+  margin: 16px 0 0;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid #8abfff33;
+  color: var(--signal);
+  background:
+    radial-gradient(ellipse at center, #2636874f, transparent 72%),
+    radial-gradient(circle at center, #96d3ff38 0.7px, transparent 1px) 0 0 /
+      18px 18px,
+    #050b17;
+}
+.signal-lab svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+.signal-lab text {
+  text-anchor: middle;
+  font-family: ui-monospace, monospace;
+}
+.signal-lab path,
+.signal-lab polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.signal-lab .orbit-screen button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #071321;
+  font-size: 11px;
+  padding: 7px 9px;
+  border-radius: 20px;
+}
+.signal-lab .orbit-screen button[aria-pressed="true"] {
+  box-shadow: 0 0 18px #00ceff38;
+}
+.signal-lab .orbit-actions {
+  justify-content: space-between;
+  margin: 12px 0 18px;
+}
+.signal-lab small {
+  font:
+    11px/1.5 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  color: var(--signal);
+  letter-spacing: 1px;
+}
+.signal-lab h3 {
+  font-size: 21px;
+  margin: 0 0 8px;
+  color: #f3f8ff;
+}
+.signal-lab blockquote {
+  margin: 14px 0;
+  padding: 2px 14px;
+  border-left: 2px solid var(--signal);
+  color: #e3ecff;
+}
+.signal-lab .orbit-note {
+  margin: 16px 0;
+  font-size: 12px;
+  color: #8ba0b9;
+}
+.signal-lab .orbit-packet {
+  stroke-width: 3;
+  stroke-dasharray: 13 87;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal-lab .orbit-packet {
+    animation: orbit-transit 1.8s linear infinite;
+  }
+  .signal-lab svg > circle:nth-child(3n),
+  .signal-lab svg text:nth-child(odd),
+  .signal-lab svg path:first-child {
+    animation: orbit-breathe 3s ease-in-out infinite alternate;
+  }
+  .signal-lab svg > circle:nth-child(5n) {
+    animation: orbit-breathe 2s ease-in-out -1.2s infinite alternate;
+  }
+  .signal-lab .orbit-galaxy {
+    transform-origin: 240px 110px;
+    animation: orbit-tilt 12s ease-in-out infinite alternate;
+  }
+  .paused .signal-lab svg * {
+    animation-play-state: paused;
+  }
+}
+@keyframes orbit-transit {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes orbit-breathe {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes orbit-tilt {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
