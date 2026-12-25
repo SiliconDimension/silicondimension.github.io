@@ -8,7 +8,7 @@ header { border-bottom:1px solid #b4d4ff1c; padding:21px 0; }
 .hero h1 { font-size:clamp(50px,5.7vw,82px); letter-spacing:-.032em; line-height:1.04; }
 .hero .grad { background-image:linear-gradient(97deg,#9a81ff,#518aff 52%,#40eaff); }
 .hero p { color:#acbcd1; font-size:17px; }
-.hero .badge, .guide small, .motion-toggle, .now-line, .logs .time {
+.hero .badge, .guide small, .now-line, .logs .time {
     font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 .hero .badge { padding:0; color:#62dcff; border:none; background:none; font-size:11px; }
@@ -19,8 +19,6 @@ header { border-bottom:1px solid #b4d4ff1c; padding:21px 0; }
 .cosmos { position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:112%; aspect-ratio:1; pointer-events:none; }
 .cosmos canvas { width:100%; height:100%; }
 .cosmos:not(.ready) { background:url(art/planet.webp) center/contain no-repeat; }
-.motion-toggle { position:absolute; bottom:7%; right:1%; font-size:11px; color:#94adce; border:1px solid #91bcff38; background:#060d19c9; padding:8px 12px; border-radius:6px; cursor:pointer; }
-.motion-toggle:hover { color:#86efff; border-color:#55ddff73; }
 .paused *, .paused *::before, .paused *::after { animation-play-state:paused!important; }
 .guide { position:relative; padding:0 0 84px; }
 .guide a { display:grid; grid-template-columns:auto 1fr; column-gap:16px; row-gap:4px; text-align:left; align-items:center; padding:24px 20px; color:#e2edff; font-weight:600; font-size:15px; background:linear-gradient(120deg,#10192aab,#080e19cc); border:1px solid #7095d339; border-radius:12px; }
@@ -40,7 +38,6 @@ header { border-bottom:1px solid #b4d4ff1c; padding:21px 0; }
     .stage { width:min(100%,520px); margin:0 auto 28px; height:auto; }
     .sky { background: radial-gradient(ellipse 80% 44% at 50% 65%,#071935,transparent), #030508; }
     .guide { grid-template-columns:repeat(2,1fr); gap:10px; padding-bottom:60px; }
-    .motion-toggle { bottom:0; }
 }
 @media(max-width:640px) {
     .hero p { font-size:15px; }

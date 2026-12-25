@@ -1,0 +1,111 @@
+.life-lab .resonance {
+  border: 1px solid #71dbff30;
+  border-radius: 18px;
+  padding: 16px;
+  background:
+    radial-gradient(ellipse at 50% 22%, #15284875, transparent 70%), #040914;
+  margin: 16px 0;
+  color: #bfd1ea;
+  font-size: 13px;
+}
+.resonance .rs-head,
+.resonance .rs-meter,
+.resonance .rs-tabs,
+.resonance .rs-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8px;
+}
+.resonance .rs-head span {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+.resonance canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.resonance .rs-legend {
+  justify-content: center;
+  gap: 18px;
+  font: 11px var(--mono, monospace);
+}
+.resonance ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  gap: 5px;
+  margin: 20px 0 12px;
+}
+.resonance ol li {
+  flex: 1;
+  text-align: center;
+  border-top: 2px solid #223047;
+  padding: 7px 0;
+  font-size: 11px;
+  color: #859bb9;
+}
+.resonance ol li.passed {
+  border-color: #408fae;
+  color: #c3dbee;
+}
+.resonance ol li[aria-current] {
+  color: #7aefff;
+  border-color: #7aefff;
+  background: linear-gradient(#26cfee20, transparent);
+}
+.resonance .rs-meter {
+  font-size: 12px;
+  margin: 0 0 14px;
+}
+.resonance meter {
+  flex: 1;
+  min-width: 24px;
+  accent-color: #61eed8;
+}
+.resonance .rs-meter b {
+  min-width: 4ch;
+  text-align: right;
+  color: #61eed8;
+}
+.life-lab .resonance .rs-tabs {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.life-lab .resonance .rs-tabs button {
+  flex: 1;
+  font-size: 12px;
+  padding: 8px 5px;
+}
+.life-lab .resonance .rs-tabs button[aria-pressed="true"] {
+  background: #143653;
+  border-color: #72ddffaa;
+  color: #aff6ff;
+}
+.life-lab .resonance p {
+  white-space: pre-line;
+  margin: 10px 0 0;
+  min-height: 3.2em;
+  font-size: 13px;
+  color: #c4d8ed;
+}
+.life-lab .resonance p[data-mode="Scientific"] {
+  font: 12px/1.6 var(--mono, monospace);
+}
+.life-lab .resonance p[data-mode="Native"] {
+  color: #8eeafa;
+  text-align: center;
+  font-size: 17px;
+}
+@media (max-width: 540px) {
+  .life-lab .resonance {
+    padding: 10px;
+  }
+  .resonance ol li {
+    flex-basis: 30%;
+  }
+}

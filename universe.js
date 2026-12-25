@@ -1,5 +1,6 @@
+import { installVoice } from "./voice.js";
 import { renderEvents } from "./events.js";
-import { mountLife } from "./life.js";
+import { mountLife, localGallery } from "./life.js";
 import { mountChannel } from "./channels.js";
 
 const $ = (id) => document.getElementById(id);
@@ -8,7 +9,7 @@ const worlds = [
   ["probes", "Probes", "#2ee8e4", 31, 23, 7],
   ["genesis", "Genesis", "#66ccff", 48, 47, 18],
   ["civilizations", "Civilizations", "#ebad69", 65, 25, 11],
-  ["life", "Create life", "#74ffd6", 80, 48, 14],
+  ["life", "Life Lab", "#74ffd6", 80, 48, 14],
   ["mind", "Mind", "#866dff", 89, 23, 7],
   ["chronicle", "Chronicle", "#f8cba2", 61, 72, 10],
   ["culture", "Culture", "#f998d7", 30, 58, 12],
@@ -183,39 +184,16 @@ window.addEventListener("resize", () => {
 });
 function motion() {
   document.body.classList.toggle("paused", paused);
-  $("motion").textContent = paused ? "▷" : "Ⅱ";
-  $("motion").title = paused ? "Play motion" : "Pause motion";
-  $("motion").setAttribute("aria-label", $("motion").title);
   space?.pause(paused);
   content
     .querySelector("iframe")
     ?.contentDocument?.body?.classList.toggle("paused", paused);
 }
-$("motion").onclick = () => {
-  paused = !paused;
-  motion();
-};
 reduced.onchange = () => {
   paused = reduced.matches;
   motion();
 };
-let audio;
-$("sound").onclick = async () => {
-  if (!audio) {
-    audio = new AudioContext();
-    for (const hz of [110, 164.81, 220.3]) {
-      const osc = audio.createOscillator(),
-        gain = audio.createGain();
-      osc.frequency.value = hz;
-      gain.gain.value = 0.016;
-      osc.connect(gain).connect(audio.destination);
-      osc.start();
-    }
-  }
-  const play = $("sound").getAttribute("aria-pressed") !== "true";
-  await (play ? audio.resume() : audio.suspend());
-  $("sound").setAttribute("aria-pressed", String(play));
-};
+installVoice($("sound"));
 function gallery(doc) {
   const pieces = [...doc.querySelectorAll(".piece")];
   const deck = doc.createElement("div");
@@ -249,6 +227,7 @@ function archive(id) {
   frame.title = labelFor(id);
   frame.src = files[id] + ".html";
   frame.onload = () => {
+    if (!frame.isConnected) return;
     const doc = frame.contentDocument;
     const style = doc.createElement("style");
     style.textContent = `html,body{background:transparent!important} .sky,header,footer,.hero,.guide,.logs,.next{display:none!important} .wrap{width:90%;padding:0!important} .chapter,.community,.dossier-sec,.fears{padding-top:0!important;margin-top:0!important} body.paused *{animation-play-state:paused!important}`;
@@ -271,6 +250,14 @@ function archive(id) {
       link.href = "gallery.css";
       doc.head.append(link);
       gallery(doc);
+      const css = doc.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "artifacts.css";
+      doc.head.append(css);
+      const shared = doc.createElement("section");
+      shared.innerHTML = "<h2>Shared works · This device</h2>";
+      doc.querySelector(".chapter").before(shared);
+      dispose = localGallery(shared);
     }
     if (id === "now") renderEvents(doc);
     if (id === "now")

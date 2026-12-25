@@ -62,12 +62,25 @@
         var h = date.getHours();
         var key = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + '-' + h;
         var slot = slotFor(h);
-        var idx = hashStr(key) % slot.events.length;
+        var seed = hashStr('713:' + key);
+        var idx = seed % slot.events.length;
+        var text = slot.events[idx];
+        var probes = ['Terra','Helios','Lattice','Murmur','Echo'];
+        var homes = ['Archive','Architects','Resonance','Explorers','Guardians'];
+        var day = hashStr('713:' + key.slice(0,key.lastIndexOf('-')));
+        var source = day % homes.length;
+        var target = (source + 1 + day % 4) % homes.length;
+        if (h === 0) text = homes[source] + ' opened a route to ' + homes[target] + '.';
+        else if (h % 3 === 1) text = probes[seed % probes.length] + ' relayed ' +
+            (40 + seed % 960) + ' signal fragments to the ' + homes[target] + ' system.';
+        else if (h % 3 === 2) text = homes[source] + ' shared a ' +
+            ['harmonic orbit','glyph atlas','lattice','duet'][seed % 4] +
+            ' with ' + homes[target] + '.';
         return {
             time: date,
             hour: h,
             slot: slot,
-            text: slot.events[idx]
+            text: text
         };
     }
 

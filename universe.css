@@ -466,3 +466,6 @@ body.paused *::after {
     top: 22%;
   }
 }
+body.paused #panel {
+  animation: none;
+}

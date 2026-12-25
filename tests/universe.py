@@ -1,4 +1,4 @@
-"""Run with Python Playwright against server/life.py in another terminal."""
+"""Run with Python Playwright against a local static server in another terminal."""
 from playwright.sync_api import sync_playwright
 import os
 
@@ -10,6 +10,11 @@ with sync_playwright() as pw:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(base)
+    assert page.locator('#motion').count() == 0
+    assert page.locator('#sound').get_attribute('aria-pressed')=='false'
+    for state in ['true','false']:
+        page.locator('#sound').click()
+        assert page.locator('#sound').get_attribute('aria-pressed')==state
     page.locator('#story button').first.click()
     page.wait_for_function("document.querySelector('#story').scrollTop > 0")
     page.locator('nav a[href="#map"]').click()
@@ -32,21 +37,31 @@ with sync_playwright() as pw:
     page.locator('[data-share]').click()
     link = page.locator('input[readonly]').input_value()
     name = page.locator('.life-lab h3').inner_text()
-    page.locator('[data-meet]').click()
-    page.locator('.life-chat p').nth(2).wait_for(timeout=61000)
-    assert '[Local fallback]' not in page.locator('.life-chat').inner_text()
-    page.locator('input[aria-label="Your message"]').fill('请用一句中文介绍你自己。')
-    page.locator('.life-lab form button').click()
-    page.locator('.life-chat p').nth(4).wait_for(timeout=32000)
-    reply = page.locator('.life-chat p').last.inner_text()
-    print(reply[:180])
-    assert '[Local fallback]' not in reply
+    def tab(name):
+        page.locator('[data-tab-name='+name+']').click()
+    tab('Communicate')
+    for i in range(3):
+        page.locator(f'[data-mode="{i}"]').click()
+        page.locator('[data-send]').click()
+    assert '3 memories' in page.locator('.life-identity').inner_text()
+    tab('Resonate')
+    page.get_by_role('button',name='Scientific').click()
+    page.locator('[data-view-art]').click(timeout=14000)
+    page.locator('.art-collection canvas').wait_for()
+    tab('Evolve')
+    page.locator('[data-born]').click()
+    assert 'Gen 2' in page.locator('.life-identity').inner_text()
+    page.goto(base+'#culture')
+    page.frame_locator('iframe').locator('.art-collection canvas').wait_for()
     page.goto(link)
     page.reload()
     assert page.locator('.life-lab h3').inner_text()==name
-    assert page.locator('.life-saved button').count()==1
-    assert page.locator('.life-chat p').count()==0
+    assert page.locator('.life-saved button').count()==2
+    assert '4 memories' in page.locator('.life-identity').inner_text()
     page.set_viewport_size({'width':360,'height':780})
+    for t in ['Create','Observe','Communicate','Resonate','Evolve','Artifacts']:
+        tab(t)
+        assert page.locator('#content').evaluate('el=>el.scrollWidth<=el.clientWidth'),t
     for channel in ['signals','probes','genesis','civilizations','life']:
         page.goto(base+'#'+channel)
         page.wait_for_function("id=>document.querySelector('#heading').textContent.toLowerCase().includes(id)",arg=channel)
@@ -58,5 +73,5 @@ with sync_playwright() as pw:
     page.locator('.world-label[href="#signals"]').click()
     page.get_by_role('button',name='Waves').click()
     assert not errors,errors
-    print('11 worlds, life, chat, sharing, narrow viewports and fallback passed')
+    print('11 worlds, life, signal lab, sharing, narrow viewports and fallback passed')
     browser.close()

@@ -1,4 +1,4 @@
-// Keep only generated identifiers, never chat text or user input.
+// Keep only generated identifiers, never raw signals.
 const key = "silicon.dispatches.1";
 export function entries() {
   try {

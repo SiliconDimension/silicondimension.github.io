@@ -1,0 +1,85 @@
+.life-lab .communicate {
+  color: #d9ebff;
+  font:
+    14px/1.55 system-ui,
+    sans-serif;
+  min-width: 0;
+}
+.life-lab .communicate .comm-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.life-lab .communicate button {
+  font-size: 13px;
+  padding: 9px;
+}
+.life-lab .communicate [data-mode] {
+  flex: 1;
+}
+.life-lab .communicate button[aria-pressed="true"] {
+  border-color: var(--comm);
+  color: var(--comm);
+  background: #141e37;
+}
+.life-lab .communicate button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.life-lab .communicate input[type="range"] {
+  accent-color: var(--comm);
+}
+.life-lab .communicate output {
+  color: var(--comm);
+}
+.life-lab .communicate canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #95cdf72e;
+  border-radius: 12px;
+  background:
+    linear-gradient(#498acd14 1px, transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg, #498acd14 1px, transparent 1px) 0 0/22px 22px,
+    radial-gradient(ellipse at center, #112345, #060d19);
+}
+.life-lab .communicate [data-sketch] {
+  touch-action: none;
+  cursor: crosshair;
+  margin-bottom: 8px;
+}
+.life-lab .communicate .comm-code,
+.life-lab .communicate .comm-caption {
+  font:
+    11px/1.65 ui-monospace,
+    monospace;
+  letter-spacing: 1px;
+  color: var(--comm);
+  margin: 14px 0 7px;
+}
+.life-lab .communicate code {
+  display: block;
+  color: #cad5f1;
+  max-height: 70px;
+  overflow: auto;
+}
+.life-lab .communicate .comm-reply {
+  color: #d4e1f7;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.life-lab .communicate .comm-hint,
+.life-lab .communicate .comm-status {
+  font-size: 13px;
+  color: #adbfdd;
+  margin: 10px 0;
+}
+.life-lab .communicate .comm-status {
+  color: var(--comm);
+}
+.life-lab .communicate [data-send] {
+  background: var(--comm);
+  color: #051526;
+  font-weight: 700;
+  width: 100%;
+}

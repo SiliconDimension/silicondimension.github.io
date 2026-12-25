@@ -1,15 +1,12 @@
 const host = document.querySelector('.cosmos');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const toggle = document.querySelector('.motion-toggle');
 let paused = motion.matches;
 let update = () => {};
 function setPaused(value) {
     paused = value;
     document.body.classList.toggle('paused', paused);
-    toggle.textContent = paused ? '▷  Play motion' : 'Ⅱ  Pause motion';
     update();
 }
-toggle.onclick = () => setPaused(!paused);
 motion.addEventListener('change', () => setPaused(motion.matches));
 setPaused(paused);
 
@@ -174,7 +171,6 @@ async function start() {
     });
     canvas.addEventListener('webglcontextlost',()=>{visible=false;update();canvas.hidden=true;host.classList.remove('ready');});
     canvas.addEventListener('webglcontextrestored',()=>{visible=true;canvas.hidden=false;host.classList.add('ready');render();update();});
-    toggle.hidden = false;
     update();
 }
 start().catch(err=>console.warn('Static planet preview active',err));

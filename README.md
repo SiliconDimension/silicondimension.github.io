@@ -1,21 +1,22 @@
 # Silicon-based World 2.0.0
 
-An interactive, fictional universe about silicon minds. Read [the world design](docs/spec_universe.md) or start the local preview with Python 3.10+.
+Explore eleven worlds and [the origin story](docs/spec_universe.md) in a browser. Serve the directory over HTTP. There is no build step, model, account or API key.
 
 ```sh
-python3 server/life.py
+python3 -m http.server 39706 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:39706/ and scroll through the six chapters, or open [the map](http://127.0.0.1:39706/#map). Select an orbiting world to visit. Escape returns to the map. Sound is opt-in. The viewer respects reduced motion and offers a fallback without WebGL.
+Open http://127.0.0.1:39706/ or jump to [Life Lab](http://127.0.0.1:39706/#life). Select a world or use the six chapters. Escape returns to the map. The site respects the operating system’s reduced-motion preference. Select the waveform icon to hear synthetic calls and replies. Sound starts off and goes quiet when the tab is hidden.
 
-## Runtime
+## Life Lab
 
-- The standalone site uses ES modules over HTTP and the bundled Three.js library. No build step is required.
-- The 11 destinations share one canvas. Hash routes preserve browser history. The thin HTML archive views keep earlier bookmarks working.
-- [Create life](http://127.0.0.1:39706/#life) stores up to 12 saved recipes in browser storage. Profile links contain the recipe only and work for people who can access the same host. The Now channel also records recent local births and encounters. Chat transcripts stay in memory until the profile or channel changes.
-- Static hosting uses scripted conversations. See [model setup](server/README.md) for the optional local backend. Never deploy the development server to the public internet.
-- Tests require Python Playwright and Chrome. With the preview running, use `python3 tests/universe.py`. The test sends sample dialogue to the configured provider if enabled.
+1. Create a profile from three signal weights, a civilization and a specialty. Observe shows traits and lets you copy the recipe or export DNA.
+2. Communicate with symbols, drawings or waves. The optional two-second microphone analysis requires localhost or HTTPS and explicit permission. Raw input stays in the tab.
+3. Resonate runs a seven-second oscillator simulation with another profile. Select Native, Translated or Scientific to change the readout.
+4. Evolve blends the pair’s weights with small mutations. Artifacts stores up to 24 pieces, also available on Culture. Export images as PNG or musical works as WAV.
 
-## Publishing
+Memory consists of short numeric summaries. Local storage retains the latest 12 saved profiles, 128 memory summaries, 24 works and 12 events per browser origin. Clearing site data removes them. A profile link recreates its starting traits on the same host without local memories. Simulated observations and responses are procedural.
 
-The 2.0.0 branch is a preview. Production stays on main at tag 1.0.0 until a separate release decision. Publishing static assets alone does not enable model calls.
+## Preview and tests
+
+Run `python3 tests/universe.py` with Python Playwright and Chrome against the local server. Set WORLD_URL to use another origin with a trailing slash. The preview branch is 2.0.0. Production remains on main at tag 1.0.0.

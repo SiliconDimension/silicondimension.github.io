@@ -77,49 +77,62 @@
   color: #051325;
   font-weight: 600;
 }
-.life-lab section {
-  padding: 16px 0;
-  border-top: 1px solid #84b5fc44;
-}
-.life-lab [hidden] {
-  display: none !important;
-}
-.life-lab :is(h3, h4) {
-  font-size: 17px;
-  margin: 12px 0;
-}
-.life-lab .life-first {
-  font-size: 16px;
-  color: #ccd7ff;
-  margin: 10px 0;
-}
+
+.life-tabs,
 .life-actions,
-.life-saved,
-.life-contact,
-.life-lab form {
+.life-saved {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-.life-lab :is(.life-actions, .life-saved) {
   flex-wrap: wrap;
+  gap: 6px;
+}
+.life-tabs {
+  margin: 0 0 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.life-lab .life-tabs button {
   font-size: 13px;
-  margin: 14px 0 24px;
+  padding: 9px 2px;
+  margin: 0;
+  background: transparent;
+  color: #aebfda;
 }
-.life-lab .life-contact button {
-  flex: none;
+.life-lab .life-tabs [aria-pressed="true"] {
+  background: #20505859;
+  color: #80f6e4;
+  border-color: #57d4cd;
 }
-.life-chat {
-  max-height: 210px;
-  overflow: auto;
+.life-identity {
+  font: 12px/1.6 var(--mono);
+  color: #93dedc;
+  padding: 10px 0 14px;
 }
-.life-chat p {
-  font: 14px/1.6 system-ui;
-  color: #d4e2ff;
-  margin: 8px 0;
+.life-actions,
+.life-saved {
+  font-size: 13px;
+  margin-top: 16px;
 }
-.life-chat b {
-  color: #7cebf2;
+.life-lab h3 {
+  font-size: 16px;
+}
+.life-lab .trait {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 40px;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  text-transform: capitalize;
+  padding: 4px 0;
+}
+.life-lab meter {
+  width: 100%;
+  accent-color: #7eeae8;
+}
+.life-saved {
+  border-top: 1px solid #85aeee30;
+  padding-top: 12px;
+  color: #b6c9e1;
 }
 @media (max-width: 560px) {
   .life-lab .life-grid {
@@ -129,18 +142,7 @@
   .life-orb canvas {
     width: 156px;
   }
-  .life-lab .life-contact {
-    display: block;
+  .life-lab .life-tabs button {
+    font-size: clamp(10px, 3vw, 13px);
   }
-}
-.life-chat[aria-busy="true"]::after {
-  display: block;
-  content: "Receiving signal…";
-  color: var(--cyan);
-  font: 13px var(--mono);
-  padding: 10px 0;
-}
-.life-lab button:disabled {
-  opacity: 0.55;
-  cursor: wait;
 }

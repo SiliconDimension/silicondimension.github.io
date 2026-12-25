@@ -1,0 +1,70 @@
+.art-collection {
+  margin: 18px 0;
+  padding: clamp(12px, 3vw, 22px);
+  border: 1px solid #8dc7ff33;
+  border-radius: 18px;
+  background: linear-gradient(155deg, #152542c9, #090f20d9);
+  color: #adbed8;
+  font:
+    14px/1.6 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.art-collection [hidden] {
+  display: none !important;
+}
+.art-collection .art-nav,
+.art-collection .art-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.art-collection .art-nav {
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 12px;
+}
+.art-collection .art-label {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #80e5fa;
+  font:
+    11px/1.6 ui-monospace,
+    monospace;
+}
+.art-collection h3 {
+  font: 600 23px/1.3 system-ui;
+  color: #f4faff;
+  margin: 5px 0 14px;
+}
+.art-collection canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+  border: 1px solid #8dc7ff22;
+}
+.art-collection .art-origin {
+  color: #aabed8;
+  font-size: 13px;
+  margin: 14px 0;
+}
+.art-collection .art-buttons button,
+.art-collection .art-nav button {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #a3ceff44;
+  background: #0a1830;
+  cursor: pointer;
+  font: 13px system-ui;
+  color: #e6f6ff;
+  border-radius: 10px;
+}
+.art-collection button:hover {
+  border-color: #69f0ff;
+}
+.art-collection .art-buttons [data-play] {
+  background: #9ae6ff;
+  color: #001330;
+}
