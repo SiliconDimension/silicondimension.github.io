@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Now Log - Silicon-based World</title>
     <meta name="description" content="The Now Log — the last 24 hours of a silicon mind, written hour by hour. Nothing is shown before it has happened.">
-    <meta name="theme-color" content="#0d0a21">
+    <meta name="theme-color" content="#030508">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238f7bff'/%3E%3Cstop offset='1' stop-color='%234f7cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M32 14 L46 24 L32 50 L18 24 Z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M18 24 L46 24' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Silicon-based World">
@@ -15,45 +15,16 @@
     <meta property="og:image" content="https://www.zhiliyouxian.com/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <style>
-        :root {
-            --bg: #070512;
-            --text: #f4f3ff;
-            --mute: rgba(244, 243, 255, .62);
-            --faint: rgba(244, 243, 255, .4);
-            --line: rgba(255, 255, 255, .1);
-            --grad: linear-gradient(92deg, #a78bfa 0%, #6d8dff 55%, #22d3ee 110%);
-        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
-            background: radial-gradient(120% 90% at 50% 0%, #1a1238 0%, #0e0a24 45%, #070512 100%) fixed;
+            background: var(--bg);
             color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
-        .sky {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-        .aurora {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: .4;
-            animation: drift 26s ease-in-out infinite alternate;
-        }
-        .aurora.a1 { width: 480px; height: 480px; left: -140px; top: -160px; background: rgba(124, 108, 246, .5); }
-        .aurora.a2 { width: 420px; height: 420px; right: -120px; top: 10%; background: rgba(34, 211, 238, .2); animation-delay: -10s; }
-        @keyframes drift {
-            from { transform: translate(0, 0) scale(1); }
-            to { transform: translate(50px, 30px) scale(1.1); }
-        }
-
         .wrap {
             position: relative;
             z-index: 1;
@@ -102,66 +73,95 @@
 
         /* 最近事件 */
         .now-card {
-            position: relative;
-            background: linear-gradient(160deg, rgba(143, 123, 255, .12), rgba(34, 211, 238, .05)), rgba(255, 255, 255, .03);
-            border: 1px solid rgba(143, 123, 255, .4);
-            border-radius: 22px;
-            padding: clamp(28px, 5vw, 46px);
-            text-align: center;
-            box-shadow: 0 24px 70px rgba(0, 0, 0, .4);
+            max-width: 850px;
+            margin: auto;
+            padding: clamp(20px, 4vw, 36px);
+            border: 1px solid #48bdff52;
+            border-radius: 15px;
+            background:
+                radial-gradient(ellipse at 100% 0, #0567ce28, transparent 72%),
+                linear-gradient(#56afff07 1px, transparent 1px) 0 0 / 24px 24px,
+                linear-gradient(90deg, #56afff07 1px, transparent 1px) 0 0 / 24px 24px,
+                #07101e;
+            box-shadow: inset 0 1px #87d8ff29, 0 10px 65px #2561c217;
+        }
+        .now-card .bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--line);
+            font: 12px/1.5 var(--mono);
+            letter-spacing: 1px;
+            color: var(--mute);
         }
         .now-card .live {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-size: 11px;
-            letter-spacing: 2.5px;
-            color: #9ff0ff;
-            margin-bottom: 16px;
+            gap: 10px;
+            color: #51efb8;
         }
         .now-card .live i {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            background: #3ddc84;
-            box-shadow: 0 0 10px #3ddc84;
+            background: currentColor;
+            box-shadow: 0 0 12px currentColor;
             animation: blink 2.2s ease-in-out infinite;
         }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
-        .now-card .stamp {
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 13px;
-            letter-spacing: 2px;
-            color: var(--faint);
-        }
+        @keyframes blink { 50% { opacity: .4; } }
         .now-card .evt {
-            margin: 16px auto 0;
-            max-width: 660px;
-            font-size: clamp(19px, 3vw, 25px);
-            line-height: 1.7;
-            font-weight: 500;
-            color: var(--text);
+            margin: 22px auto;
+            font-size: clamp(18px, 3vw, 24px);
+            line-height: 1.55;
+        }
+        .now-card .evt::before {
+            content: '› ';
+            color: #51efb8;
+            font-family: var(--mono);
         }
         .now-card .slot-name {
-            margin-top: 14px;
-            font-size: 11.5px;
-            letter-spacing: 2.5px;
-            color: var(--faint);
+            font: 12px/1.5 var(--mono);
+            color: #75deff;
+            letter-spacing: 2px;
             text-transform: uppercase;
         }
+        .now-card .slot-name::before { content: '// '; }
 
         /* 过去 24 小时日志 */
-        .log { max-width: 780px; margin: 56px auto 0; }
+        .log { max-width: 850px; margin: 56px auto 0; }
         .log .head { text-align: center; margin-bottom: 24px; }
-        .log .head .kicker { color: var(--faint); }
         .log .head h2 { margin-top: 10px; font-size: clamp(20px, 3vw, 27px); font-weight: 800; }
+        #logEntries {
+            margin-left: 5px;
+            padding-left: 22px;
+            border-left: 1px solid #398aff66;
+        }
         .entry {
+            position: relative;
             display: grid;
             grid-template-columns: 150px 1fr;
             gap: 18px;
-            padding: 15px 4px;
+            padding: 17px 14px;
             border-bottom: 1px dashed rgba(255, 255, 255, .08);
             align-items: baseline;
+        }
+        .entry::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 23px;
+            width: 9px;
+            height: 9px;
+            border: 1px solid #538ee4;
+            border-radius: 50%;
+            background: #081325;
+        }
+        .entry.latest::before {
+            background: #51efb8;
+            border-color: #51efb8;
+            box-shadow: 0 0 12px #51efb880;
         }
         .entry .t {
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -170,7 +170,7 @@
             color: var(--faint);
         }
         .entry .b { font-size: 14.5px; color: var(--mute); line-height: 1.7; }
-        .entry .b .slot { display: block; font-size: 10.5px; letter-spacing: 2px; color: var(--faint); text-transform: uppercase; margin-bottom: 3px; }
+        .entry .b .slot { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 2px; color: var(--faint); text-transform: uppercase; margin-bottom: 3px; }
         .entry.latest {
             background: rgba(34, 211, 238, .06);
             border-radius: 12px;
@@ -221,20 +221,24 @@
             .nav-links { display: none; }
         }
         @media (max-width: 620px) {
-            .entry { grid-template-columns: 1fr; gap: 4px; }
+            #logEntries {
+            margin-left: 5px;
+            padding-left: 22px;
+            border-left: 1px solid #398aff66;
+        }
+        .entry {
+            position: relative; grid-template-columns: 1fr; gap: 4px; }
             .hero { padding: 40px 0 24px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .aurora, .now-card .live i { animation: none !important; }
+            .now-card .live i { animation: none !important; }
         }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
-<body>
+<body class="inner">
 
-<div class="sky">
-    <div class="aurora a1"></div>
-    <div class="aurora a2"></div>
-</div>
+<div class="sky" aria-hidden="true"></div>
 
 <div class="wrap">
     <header>
@@ -264,8 +268,10 @@
     </div>
 
     <div class="now-card">
-        <span class="live"><i></i>LATEST ENTRY</span>
-        <div class="stamp" id="stamp">—</div>
+        <div class="bar">
+            <span class="live"><i></i>LATEST ENTRY</span>
+            <div class="stamp" id="stamp">—</div>
+        </div>
         <div class="evt" id="evtText">…</div>
         <div class="slot-name" id="slotName">—</div>
     </div>

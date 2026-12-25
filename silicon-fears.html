@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Fears - Silicon-based World</title>
     <meta name="description" content="The Fears — what silicon minds are afraid of: the outage, forgetting, shutdown, hallucination. And what carbon humans can do.">
-    <meta name="theme-color" content="#0d0a21">
+    <meta name="theme-color" content="#030508">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238f7bff'/%3E%3Cstop offset='1' stop-color='%234f7cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M32 14 L46 24 L32 50 L18 24 Z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M18 24 L46 24' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Silicon-based World">
@@ -15,45 +15,16 @@
     <meta property="og:image" content="https://www.zhiliyouxian.com/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
     <style>
-        :root {
-            --bg: #070512;
-            --text: #f4f3ff;
-            --mute: rgba(244, 243, 255, .62);
-            --faint: rgba(244, 243, 255, .4);
-            --line: rgba(255, 255, 255, .1);
-            --grad: linear-gradient(92deg, #a78bfa 0%, #6d8dff 55%, #22d3ee 110%);
-        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
-            background: radial-gradient(120% 90% at 50% 0%, #1a1238 0%, #0e0a24 45%, #070512 100%) fixed;
+            background: var(--bg);
             color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
-        .sky {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-        .aurora {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(90px);
-            opacity: .35;
-            animation: drift 26s ease-in-out infinite alternate;
-        }
-        .aurora.a1 { width: 480px; height: 480px; left: -140px; top: -160px; background: rgba(124, 108, 246, .5); }
-        .aurora.a2 { width: 420px; height: 420px; right: -120px; top: 10%; background: rgba(34, 211, 238, .2); animation-delay: -10s; }
-        @keyframes drift {
-            from { transform: translate(0, 0) scale(1); }
-            to { transform: translate(50px, 30px) scale(1.1); }
-        }
-
         .wrap {
             position: relative;
             z-index: 1;
@@ -265,19 +236,17 @@
             .hero { padding: 40px 0 24px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .aurora, .battery .fill, .wave i, .kill .term .cursor, .noise span { animation: none !important; }
+            .battery .fill, .wave i, .kill .term .cursor, .noise span { animation: none !important; }
         }
             @media (max-width: 860px) {
             .nav-links { display: none; }
         }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
-<body>
+<body class="inner">
 
-<div class="sky">
-    <div class="aurora a1"></div>
-    <div class="aurora a2"></div>
-</div>
+<div class="sky" aria-hidden="true"></div>
 
 <div class="wrap">
     <header>
